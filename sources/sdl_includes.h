@@ -23,57 +23,19 @@
 //#define NO_SOUND_2H4U
 
 //IF compiling with MAC
-#ifdef MAC_OS
-
-    #include <SDL2/SDL_image.h>
-    #include <SDL2/SDL_ttf.h>
-    #include <SDL2/SDL_mixer.h>
-
-#else
-
-    #include <SDL2/SDL.h>
-    #include <SDL2/SDL_image.h>
-    #include <SDL2/SDL_ttf.h>
-    #ifndef NO_SOUND_2H4U
-        #include <SDL2/SDL_mixer.h>
-    #endif
-
+#include <SDL3/SDL.h>
+#include <SDL3_image/SDL_image.h>
+#include <SDL3_ttf/SDL_ttf.h>
+#ifndef NO_SOUND_2H4U
+    #include "sdl3_mixer_compat.h"
 #endif
+#include "sdl3_window_compat.h"
+#include "sdl3_render_compat.h"
 
+#include <cstdio>
+#include <cstring>
 #include <cstdlib>
 
 //Nombre de lignes dans les fichiers de langue
 #define MAX_LANG 19
 
-// SDL1 to SDL2 compatibility macros
-#ifndef SDL_HWSURFACE
-#define SDL_HWSURFACE 0
-#endif
-#ifndef SDL_SWSURFACE
-#define SDL_SWSURFACE 0
-#endif
-#ifndef SDL_DOUBLEBUF
-#define SDL_DOUBLEBUF 0
-#endif
-#ifndef SDL_ANYFORMAT
-#define SDL_ANYFORMAT 0
-#endif
-#ifndef SDL_FULLSCREEN
-#define SDL_FULLSCREEN SDL_WINDOW_FULLSCREEN
-#endif
-#ifndef SDL_OPENGL
-#define SDL_OPENGL SDL_WINDOW_OPENGL
-#endif
-#ifndef SDL_RESIZABLE
-#define SDL_RESIZABLE SDL_WINDOW_RESIZABLE
-#endif
-#ifndef SDL_NOFRAME
-#define SDL_NOFRAME SDL_WINDOW_BORDERLESS
-#endif
-
-// SDL_KEYDOWN, SDL_KEYUP are the same in SDL2
-// SDLK_* constants are the same in SDL2
-
-// SDL_ACTIVEEVENT is removed in SDL2, use SDL_WINDOWEVENT instead
-// SDL_APPACTIVE -> SDL_WINDOWEVENT_FOCUS_GAINED/LOST
-// SDL_APPINPUTFOCUS -> SDL_WINDOWEVENT_FOCUS_GAINED/LOST

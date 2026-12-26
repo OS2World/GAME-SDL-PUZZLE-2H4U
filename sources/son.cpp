@@ -39,7 +39,7 @@ CSon::CSon()
     }
     if( musique == NULL )
     {
-        fprintf(stderr,"avertissement: musique non chargee: %s\n", Mix_GetError());
+        fprintf(stderr,"avertissement: musique non chargee: %s\n", SDL_GetError());
         /* Continue without music rather than aborting. */
     }
 #endif

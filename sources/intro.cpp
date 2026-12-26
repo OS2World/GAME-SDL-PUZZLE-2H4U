@@ -43,23 +43,23 @@ void CIntro::initIntro(char lang[MAX_LANG][256])
     gd=IMG_Load("data/images/menu/down_gd.png");
     pt=IMG_Load("data/images/menu/down_pt.png");
 
-    tempSurf[0]=SDL_ConvertSurfaceFormat(gd, SDL_PIXELFORMAT_ARGB8888, 0);
-    tempSurf[1]=SDL_ConvertSurfaceFormat(pt, SDL_PIXELFORMAT_ARGB8888, 0);
-    tempSurf[2]=SDL_ConvertSurfaceFormat(pt, SDL_PIXELFORMAT_ARGB8888, 0);
-    tempSurf[3]=SDL_ConvertSurfaceFormat(pt, SDL_PIXELFORMAT_ARGB8888, 0);
-    tempSurf[4]=SDL_ConvertSurfaceFormat(gd, SDL_PIXELFORMAT_ARGB8888, 0);
-    tempSurf[5]=SDL_ConvertSurfaceFormat(gd, SDL_PIXELFORMAT_ARGB8888, 0);
+    tempSurf[0]=SDL_ConvertSurface(gd, SDL_PIXELFORMAT_ARGB8888);
+    tempSurf[1]=SDL_ConvertSurface(pt, SDL_PIXELFORMAT_ARGB8888);
+    tempSurf[2]=SDL_ConvertSurface(pt, SDL_PIXELFORMAT_ARGB8888);
+    tempSurf[3]=SDL_ConvertSurface(pt, SDL_PIXELFORMAT_ARGB8888);
+    tempSurf[4]=SDL_ConvertSurface(gd, SDL_PIXELFORMAT_ARGB8888);
+    tempSurf[5]=SDL_ConvertSurface(gd, SDL_PIXELFORMAT_ARGB8888);
 
-    SDL_FreeSurface(gd);
-    SDL_FreeSurface(pt);
+    SDL_DestroySurface(gd);
+    SDL_DestroySurface(pt);
 
     for (int i=0;i<6;i++)
     {
         if (tempTxt!=NULL)
         {
-            SDL_FreeSurface(tempTxt);
+            SDL_DestroySurface(tempTxt);
         }
-        tempTxt = TTF_RenderText_Blended(policeTxt, lang[i+1], couleurTxt);
+        tempTxt = TTF_RenderText_Blended(policeTxt, lang[i+1], 0, couleurTxt);
 
         centrage.x=(tempSurf[i]->w/2)-(tempTxt->w/2);
         centrage.y=((tempSurf[i]->h/2)-(tempTxt->h/2))-3;
@@ -70,7 +70,7 @@ void CIntro::initIntro(char lang[MAX_LANG][256])
     }
     if (tempTxt!=NULL)
     {
-        SDL_FreeSurface(tempTxt);
+        SDL_DestroySurface(tempTxt);
     }
     centrage.x=150;
     centrage.y=75;
@@ -109,19 +109,19 @@ void CIntro::initIntro(char lang[MAX_LANG][256])
     SDL_BlitSurface(tempSurf[5],NULL,m_pMenu,&centrage);
 
     for (int i=0;i<6;i++)
-        SDL_FreeSurface(tempSurf[i]);
+        SDL_DestroySurface(tempSurf[i]);
 
 
     m_pTeam=IMG_Load("data/images/menu/team.jpg");
 
     SDL_Color couleurTxt2 = { 255, 255, 255 };
-    tempTxt = TTF_RenderText_Blended(policeTxt, lang[0], couleurTxt2);
+    tempTxt = TTF_RenderText_Blended(policeTxt, lang[0], 0, couleurTxt2);
     centrage.x=(m_pTeam->w/2)-(tempTxt->w/2);
     centrage.y=450;
     centrage.w=tempTxt->w;
     centrage.h=tempTxt->h;
     SDL_BlitSurface(tempTxt,NULL,m_pTeam,&centrage);
-    SDL_FreeSurface(tempTxt);
+    SDL_DestroySurface(tempTxt);
 
     TTF_CloseFont(policeTxt);
 
@@ -135,10 +135,10 @@ void CIntro::initIntro(char lang[MAX_LANG][256])
 
 void CIntro::deleteIntro()
 {
-    SDL_FreeSurface(m_pMenu);
-    SDL_FreeSurface(m_pTeam);
-    SDL_FreeSurface(m_pJeu);
-    SDL_FreeSurface(m_pNoir);
+    SDL_DestroySurface(m_pMenu);
+    SDL_DestroySurface(m_pTeam);
+    SDL_DestroySurface(m_pJeu);
+    SDL_DestroySurface(m_pNoir);
 }
 
 void CIntro::drawIntro(SDL_Surface* destination)

@@ -151,12 +151,12 @@ void CMyEngine::ParamInit(int iWidth,int iHeight)
         //Puis on fait plein �cran ou fenetre suivant le cas.
         if (m_Param.getFullscreen()==0)
         {
-            SDL_ShowCursor(true);
+            SDL_ShowCursor();
             SetSize( iWidth, iHeight );
         }
         else
         {
-            SDL_ShowCursor(false);
+            SDL_HideCursor();
             SetFullScreen( iWidth, iHeight );
         }
 
@@ -487,28 +487,28 @@ void CMyEngine::KeyDown(const int& iKeyEnum)
             case SDLK_RIGHT:
                 m_iKey[K_RIGHT]=true;
             break;
-            case SDLK_q:
+            case SDLK_Q:
                 if (m_Param.getClavier()==0) m_iKey[K_Q]=true;
             break;
-            case SDLK_a:
+            case SDLK_A:
                 if (m_Param.getClavier()==1) m_iKey[K_Q]=true;
             break;
-            case SDLK_d:
+            case SDLK_D:
                 m_iKey[K_D]=true;
             break;
-            case SDLK_z:
+            case SDLK_Z:
                 if (m_Param.getClavier()==0) m_iKey[K_Z]=true;
             break;
-            case SDLK_w:
+            case SDLK_W:
                 if (m_Param.getClavier()==1) m_iKey[K_Z]=true;
             break;
-            case SDLK_s:
+            case SDLK_S:
                 m_iKey[K_S]=true;
             break;
             case SDLK_SPACE:
                 m_iKey[K_SPACE]=true;
             break;
-            case SDLK_p:
+            case SDLK_P:
                 m_iKey[K_P]=true;
             break;
             case SDLK_ESCAPE:
@@ -603,7 +603,7 @@ void CMyEngine::KeyDown(const int& iKeyEnum)
         case P_PAUSE_GAME:
             switch (iKeyEnum)
             {
-            case SDLK_p:
+            case SDLK_P:
                 m_iKey[K_P]=true;
             break;
             case SDLK_ESCAPE:
@@ -629,16 +629,16 @@ void CMyEngine::KeyUp (const int& iKeyEnum)
             case SDLK_RIGHT:
                 m_iKey[K_RIGHT]=false;
             break;
-            case SDLK_s:
+            case SDLK_S:
                 m_iKey[K_S]=false;
             break;
-            case SDLK_q:
+            case SDLK_Q:
                 if (m_Param.getClavier()==0) m_iKey[K_Q]=false;
             break;
-            case SDLK_a:
+            case SDLK_A:
                 if (m_Param.getClavier()==1) m_iKey[K_Q]=false;
             break;
-            case SDLK_d:
+            case SDLK_D:
                 m_iKey[K_D]=false;
             break;
             }

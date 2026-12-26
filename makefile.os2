@@ -1,10 +1,11 @@
 # makefile.os2 - GCC/EMX makefile for 2H4U under ArcaOS
 #
-# Requires SDL2 from ANPM/RPM.
+# Requires the SDL3 for OS/2 build tree (SDL3, _image, _mixer, _ttf), see SDL3DIR.
 # Usage: make -f makefile.os2
 #        make -f makefile.os2 clean
 
 CC      = g++
+SDL3DIR ?= ../../LIBs/LIB-SDL3
 
 # os2fix.h neutralizes legacy OS/2 memory-model keywords (_far, _near, _huge,
 # _FAR_).  Shadow headers in sources/ are intercepted via "-I sources":
@@ -18,7 +19,9 @@ OS2FIX  = -include sources/os2fix.h
 CFLAGS  = -Wall -O2 -Zomf -Zhigh-mem \
           -I sources \
           $(OS2FIX) \
-          $(shell sdl2-config --cflags)
+          -mstackrealign -I$(SDL3DIR)/sdl3/include \
+          -I$(SDL3DIR)/addons/image/include -I$(SDL3DIR)/addons/mixer/include \
+          -I$(SDL3DIR)/addons/ttf/include
 
 export EMXOMFLD_TYPE    = WLINK
 export EMXOMFLD_LINKER  = wl.exe
@@ -26,7 +29,8 @@ export EMXOMFLD_PRELINK = 0
 export EMXOMFLD_SYSTEM  = os2v2_pm
 
 LDFLAGS = -Zomf -Zhigh-mem -Zmap -Zstack 0x10000
-LIBS    = C:/usr/lib/SDL2main.a $(shell sdl2-config --libs) -lSDL2_image -lSDL2_mixer -lSDL2_ttf -lm
+LIBS    = $(SDL3DIR)/addons/out/sdl3img.a $(SDL3DIR)/addons/out/sdl3mix.a \
+          $(SDL3DIR)/addons/out/sdl3ttf.a $(SDL3DIR)/package/out/sdl3.a -lm
 
 SRCS    = sources/main.cpp \
           sources/engine.cpp \
@@ -43,14 +47,20 @@ SRCS    = sources/main.cpp \
           sources/figure.cpp \
           sources/brick.cpp
 
-OBJS    = $(SRCS:.cpp=.o)
+OBJS    = $(SRCS:.cpp=.o) sources/sdl3_mixer_compat.o
 
 TARGET  = 2h4u.exe
 
-all: $(TARGET)
+all: $(TARGET) dlls
+
+dlls:
+	cp $(SDL3DIR)/sdl3.dll $(SDL3DIR)/addons/sdl3img.dll $(SDL3DIR)/addons/sdl3mix.dll $(SDL3DIR)/addons/sdl3ttf.dll .
 
 $(TARGET): $(OBJS)
 	$(CC) $(LDFLAGS) -o $@ $(OBJS) $(LIBS) sources/2h4u.def
+
+sources/sdl3_mixer_compat.o: sources/sdl3_mixer_compat.c
+	gcc $(CFLAGS) -c -o $@ $<
 
 %.o: %.cpp
 	$(CC) $(CFLAGS) -c -o $@ $<
