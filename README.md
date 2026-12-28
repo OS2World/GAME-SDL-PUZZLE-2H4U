@@ -1,5 +1,10 @@
 # 2H4U — Too Hard For You
 
+## 1.3r5 (SDL3)
+
+* **Ctrl+X** quits the game.
+* **Alt+Enter** switches between full screen and window.
+
 ## 1.3 Release 4 (SDL3)
 
 * Fixes the intro, which was drawn completely black for about 13 seconds after start, so
