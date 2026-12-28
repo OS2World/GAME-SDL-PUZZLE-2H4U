@@ -127,6 +127,8 @@ void CIntro::initIntro(char lang[MAX_LANG][256])
 
     m_pJeu=IMG_Load("data/images/menu/jeu.jpg");
     m_pNoir=IMG_Load("data/images/menu/noir.png");
+    /* without blending the alpha mod is ignored and the whole intro stays black */
+    SDL_SetSurfaceBlendMode(m_pNoir, SDL_BLENDMODE_BLEND);
 
     etape=69;
     alpha=255;

@@ -1,5 +1,10 @@
 # 2H4U — Too Hard For You
 
+## 1.3 Release 4 (SDL3)
+
+* Fixes the intro, which was drawn completely black for about 13 seconds after start, so
+  the game looked as if it was not running.
+
 ## 1.3 Release 3 (SDL3)
 
 * This version uses SDL 3 instead of SDL 2. The DLLs it needs are in the release zip; the
