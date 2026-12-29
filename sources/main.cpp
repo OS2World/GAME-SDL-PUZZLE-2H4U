@@ -41,6 +41,7 @@
 #include "launcher.h"
 //Les includes de SDL et quelques constantes.
 #include "sdl_includes.h"
+#include "os2paths.h"
 
 
 //Pour la gestion du clavier, vue qu'on a besoin que de quelques touches.
@@ -144,9 +145,9 @@ void CMyEngine::ParamInit(int iWidth,int iHeight)
     SetIcon("data/images/icone.png");
 
     //Dans un premier temps, on charge le fichier de param�tres.
-    m_Param.initParam("data/config.dat");
+    m_Param.initParam(os2_config_file("2h4u", "config.dat", "data/config.dat"));
 
-    m_Highscore.loadHighscore("data/HighScores.dat");
+    m_Highscore.loadHighscore(os2_data_file("2h4u", "HighScores.dat", "data/HighScores.dat"));
 
         //Puis on fait plein �cran ou fenetre suivant le cas.
         if (m_Param.getFullscreen()==0)
